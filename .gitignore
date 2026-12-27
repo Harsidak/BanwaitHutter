@@ -1,0 +1,9 @@
+data/
+__pycache__/
+*.pyc
+.venv/
+.claude/settings.local.json
+# compressed output and model weights
+*.bhm
+*.pt
+*.safetensors

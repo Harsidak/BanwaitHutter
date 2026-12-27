@@ -1,0 +1,33 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Package
+        run: |
+          mkdir dist
+          git archive --format=zip --prefix="BanwaitHutter-$TAG/" -o "dist/BanwaitHutter-$TAG.zip" HEAD
+          cp submission/WRITEUP.md dist/WRITEUP.md
+          cp experiments/LOG.md dist/EXPERIMENT-LOG.md
+          cd dist
+          sha256sum -- * > ../SHA256SUMS
+          mv ../SHA256SUMS .
+      - name: Publish
+        run: gh release create "$TAG" dist/* --verify-tag --title "$TAG" --generate-notes
