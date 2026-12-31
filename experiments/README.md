@@ -12,3 +12,6 @@
    It must handle any bytes, including an empty file.
 4. Run `python tools/check.py experiments/001-order0 --input data/slice.bin` from the repository root.
 5. Record the result and decision in both places, including when it failed.
+
+To run on Kaggle (training, GPU work), add `run.py` taking `--data DIR --out DIR`, then
+`python tools/kaggle/kg.py go NNN-name -m "note"`. See [tools/kaggle/README.md](../tools/kaggle/README.md).

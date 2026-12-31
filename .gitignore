@@ -7,3 +7,6 @@ __pycache__/
 *.bhm
 *.pt
 *.safetensors
+# Kaggle tooling: staging folders and fetched results
+tools/kaggle/.build/
+runs/

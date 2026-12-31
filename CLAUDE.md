@@ -32,6 +32,11 @@ python tools/check.py experiments/001-name             # one experiment
 python tools/check.py experiments/001-name --input data/slice.bin   # on a real slice, compared with gzip and xz
 ```
 
+```
+python tools/kaggle/kg.py go 001-name -m "note"         # upload committed repo to Kaggle, run experiments/001-name/run.py there
+python tools/kaggle/kg.py pull 001-name                 # fetch its output to runs/001-name/
+```
+
 CI runs the first command on every push. Pushing a `v*` tag runs it again and publishes a GitHub release.
 
 ## Conventions
